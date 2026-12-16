@@ -30,7 +30,7 @@ All fee, value, and gas arithmetic uses `bigint`.
 
 **A7. Pre-release API polish.** A retained duplicate ID rejects `send` / `sendAndWait` directly with `DuplicateOperationError`, the fourth outcome error. Its optional `.ref` identifies the existing signed operation; it is absent before signing. Preserve the original durable record. A duplicate never authorizes a new-operation retry. Retained confirmation waits continue through `dropped` / quarantine until late settlement, caller timeout/cancellation, or shutdown, overriding A3's immediate-wait rejection. Quarantine still emits `dropped` and preserves nonce ownership and background repair.
 
-`WalletPausedError.details.reason` reports the actual pause owner. Blocked fee bumps emit `diagnostic` with `operationId` and `reason: "replacement-limit" | "absolute-cap"`. Remove unused endpoint `wsUrl` / `weight`, error classes `AdmissionCapacityError`, `WalletNonceConflictError`, and `CleanupError`, unknown reason `replacement-cap`, stale `ReplacementLimit.reason` value `multiplier` superseded by A5, and `autoFund.lowBalanceThresholdWei`. Rename `autoFund.minBalanceWei` to `minTopUpWei`, a floor for the transfer amount, not a target wallet balance. Node's minimum version is 20.3.0. The smoke launcher accepts exported environment variables on all supported versions and loads an optional `.env` with `--env-file` only on Node 20.6+.
+`WalletPausedError.details.reason` reports the actual pause owner. Blocked fee bumps emit `diagnostic` with `operationId` and `reason: "replacement-limit" | "absolute-cap"`. Remove unused endpoint `wsUrl` / `weight`, error classes `AdmissionCapacityError`, `WalletNonceConflictError`, and `CleanupError`, unknown reason `replacement-cap`, stale `ReplacementLimit.reason` value `multiplier` superseded by A5, and `autoFund.lowBalanceThresholdWei`. Rename `autoFund.minBalanceWei` to `minTopUpWei`, a floor for the transfer amount, not a target wallet balance. Node's minimum version was 20.3.0 in v0.1.0 and is 22 from v0.2.0. The smoke launcher accepts exported environment variables and loads an optional `.env` with `--env-file`.
 
 **A8. Lifecycle and public contract corrections.** A funding pause is installed synchronously before releasing the wallet gate and stays owned through retry disposition or successful nonce cleanup. `nonce-too-high` is a definite refusal of that invocation; when no earlier exposure is possible, release the reservation and report not-submitted while bounded background reconciliation expedites earlier gaps. The reconcile task owns a `nonce-gap` wallet pause until it finishes or times out, so queued sends wait rather than reuse the refused nonce. Never reset the allocator. A rejected or unresolved replacement or rebroadcast cannot erase earlier accepted family evidence: probe all family receipts for nonce-too-low, preserve tracking, and report a `predecessor-rejected` or `predecessor-accepted` diagnostic without adding quarantine. Replacement-underpriced without a known predecessor remains unknown/nonce-conflict.
 
@@ -647,9 +647,8 @@ zero allowances for disabling replacements, queueing or result retention, and im
 `startupPending: "wait"` is the default. Lazy initialization can hold the first send up to
 `trackingTimeoutMs`; services should `await cannon.init()` at boot.
 
-The opt-in smoke command is `pnpm -C packages/core smoke`. Its portable launcher runs on Node 20.3.0+
-with exported environment variables. On Node 20.6+ it also loads an optional package-local `.env`
-with `--env-file`; Node 20.3–20.5 ignores the file with a notice. Configure `CHAINCANNON_RPC_URLS`,
+The opt-in smoke command is `pnpm -C packages/core smoke`. Its launcher reads exported environment variables
+and also loads an optional package-local `.env` with `--env-file`. Configure `CHAINCANNON_RPC_URLS`,
 `CHAINCANNON_PRIVATE_KEYS`, `CHAINCANNON_CHAIN_ID`, and optional `CHAINCANNON_TX_COUNT` (default 20).
 It sends zero-value self-transfers across the configured wallets; these still spend gas. Chain 1 requires
 `CHAINCANNON_ALLOW_MAINNET=1`. Output uses endpoint labels, aggregate outcomes/latencies and wallet nonces;

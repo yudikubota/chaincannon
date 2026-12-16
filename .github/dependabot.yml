@@ -22,3 +22,7 @@ updates:
         update-types:
           - "minor"
           - "patch"
+    ignore:
+      # tsup's declaration build needs the TypeScript JS compiler API, which TypeScript 7 drops.
+      - dependency-name: "typescript"
+        update-types: ["version-update:semver-major"]

@@ -1,6 +1,6 @@
 {
   "name": "@chaincannon/core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Reliable high-volume EVM transaction sending with a nonce ledger, RPC failover, fee bumping, and confirmation tracking",
   "type": "module",
   "main": "./dist/index.cjs",
@@ -45,7 +45,7 @@
     "CHANGELOG.md"
   ],
   "engines": {
-    "node": ">=20.3.0"
+    "node": ">=22.0.0"
   },
   "scripts": {
     "build": "tsup",

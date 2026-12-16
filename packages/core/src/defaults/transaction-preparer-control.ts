@@ -19,8 +19,7 @@ export interface TransientRetryInput {
 }
 
 type Settled<T> =
-	| { readonly ok: true; readonly value: T }
-	| { readonly ok: false; readonly error: unknown };
+	{ readonly ok: true; readonly value: T } | { readonly ok: false; readonly error: unknown };
 
 /** Retries reads the executor marked transient, with backoff, until the operation deadline; then rethrows. */
 export async function retryTransientRead<T>(

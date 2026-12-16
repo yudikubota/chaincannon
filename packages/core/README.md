@@ -2,7 +2,7 @@
 
 [![npm](https://img.shields.io/npm/v/@chaincannon/core.svg)](https://www.npmjs.com/package/@chaincannon/core)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/yudikubota/chaincannon/blob/main/LICENSE)
-[![Node](https://img.shields.io/badge/node-20.3.0%2B-green.svg)](https://nodejs.org/)
+[![Node](https://img.shields.io/badge/node-22%2B-green.svg)](https://nodejs.org/)
 
 Reliable EVM transaction sending for TypeScript. Nonce pipelining across many wallets, an RPC pool with health scoring and failover, fee bumping for stuck transactions, reorg-aware confirmation tracking, typed outcomes, and a plugin system. A wallet sends its next transaction without waiting for the previous one to confirm.
 
@@ -18,7 +18,7 @@ pnpm add @chaincannon/core
 npm install @chaincannon/core
 ```
 
-Requires Node.js 20.3.0 or later. The only runtime dependency is [viem](https://viem.sh). Some snippets below import helpers such as `parseEther` from viem; with pnpm, add it to your own dependencies too (`pnpm add viem`).
+Requires Node.js 22 or later. The only runtime dependency is [viem](https://viem.sh). Some snippets below import helpers such as `parseEther` from viem; with pnpm, add it to your own dependencies too (`pnpm add viem`).
 
 ---
 
@@ -459,7 +459,7 @@ See [Architecture](https://github.com/yudikubota/chaincannon/blob/main/docs/ARCH
 
 ## Requirements
 
-- Node.js 20.3.0 or later
+- Node.js 22 or later
 - TypeScript 5.x (strict mode recommended)
 
 ---

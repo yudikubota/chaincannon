@@ -21,11 +21,7 @@ export interface RpcHealthOptions {
 }
 
 export type RpcHealthTransition =
-	| "breaker-open"
-	| "breaker-half-open"
-	| "breaker-closed"
-	| "cell-limited"
-	| "pin-moved";
+	"breaker-open" | "breaker-half-open" | "breaker-closed" | "cell-limited" | "pin-moved";
 
 /** Transition-only health notification; never emitted per request and never carries URLs. */
 export interface RpcHealthEvent {

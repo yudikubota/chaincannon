@@ -2,7 +2,7 @@
 
 ## Get started
 
-For development, install Node.js 22 LTS, version 22.12.0 or newer, and enable Corepack. Install [Foundry](https://book.getfoundry.sh/getting-started/installation) if you plan to run e2e tests; `anvil` and `forge` must be on your `PATH`.
+For development, install Node.js 22.18+, 24.11+ or 26+ (the build tooling needs one of these), and enable Corepack. Install [Foundry](https://book.getfoundry.sh/getting-started/installation) if you plan to run e2e tests; `anvil` and `forge` must be on your `PATH`.
 
 ```bash
 git clone https://github.com/yudikubota/chaincannon.git
@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm check
 ```
 
-The published library supports Node.js 20.3.0+, but the installed Vite 8 test tooling requires Node 20.19+ or 22.12+. CI tests current releases of Node 20, 22 and 24.
+The published library supports Node.js 22 and later. CI tests current releases of Node 22 and 24.
 
 `pnpm check` runs Biome, builds core, then runs TypeScript checks and unit tests in both packages. Core must be built before bench typechecking because bench imports its published declarations; the command also works after removing package `dist` directories. The lockfile and root `packageManager` field select pnpm 9.15.9 through Corepack.
 
@@ -30,7 +30,7 @@ The opt-in manual smoke test spends gas on zero-value self-transfers. Export `CH
 pnpm -C packages/core smoke
 ```
 
-`CHAINCANNON_TX_COUNT` defaults to 20. Chain 1 requires `CHAINCANNON_ALLOW_MAINNET=1`. Exported environment variables work on every supported Node version. With Node 20.6 or newer, the launcher also reads an optional `packages/core/.env` using `--env-file`. Node 20.3–20.5 ignores that file with a notice; export the variables instead.
+`CHAINCANNON_TX_COUNT` defaults to 20. Chain 1 requires `CHAINCANNON_ALLOW_MAINNET=1`. The launcher reads exported environment variables, and also an optional `packages/core/.env` using `--env-file`.
 
 Other useful checks are `pnpm check:docs` for compiled examples and `pnpm check:pack` for the contents of the core npm package. Use `pnpm lint:fix` to format package code. TypeScript is strict; use `.js` import extensions, named exports, and `bigint` for wei and gas amounts. Explain any new dependency in your pull request.
 

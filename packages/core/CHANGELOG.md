@@ -4,6 +4,12 @@ All notable changes to `@chaincannon/core` are documented here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html). The experimental `@chaincannon/core/advanced` subpath may change in any 0.x release.
 
+## [0.2.0] - 2026-12-16
+
+### Changed
+
+- **Breaking:** requires Node.js 22 or later. Node.js 20 reached end of life in April 2026. The API is unchanged from 0.1.0.
+
 ## [0.1.0] - 2026-12-15
 
 First public release. Requires Node.js 20.3.0 or later. The only runtime dependency is `viem`.
@@ -38,4 +44,5 @@ First public release. Requires Node.js 20.3.0 or later. The only runtime depende
 - `maxExecutionFeeWei` excludes `value` and the L1 data fee on OP-stack chains such as Base.
 - The default RPC transport requires HTTP(S) endpoints. A custom RPC executor from `@chaincannon/core/advanced` can support WebSocket endpoints.
 
+[0.2.0]: https://github.com/yudikubota/chaincannon/releases/tag/v0.2.0
 [0.1.0]: https://github.com/yudikubota/chaincannon/releases/tag/v0.1.0

@@ -4,7 +4,7 @@ Every example in [`docs/examples/src`](examples/src) is typechecked against the 
 
 ## Running
 
-The defaults target a local [Anvil](https://getfoundry.sh) node with throwaway keys. You need Node.js 22 or newer, pnpm (through Corepack) and Foundry for `anvil` and `cast`. From a fresh clone, install and build first, then start Anvil and fund the example wallets:
+The defaults target a local [Anvil](https://getfoundry.sh) node with throwaway keys. You need the development setup from [CONTRIBUTING](../CONTRIBUTING.md#get-started): Node.js 22.18+ or 24.11+, pnpm through Corepack, and Foundry for `anvil` and `cast`. From a fresh clone, install and build first, then start Anvil and fund the example wallets:
 
 ```bash
 corepack enable

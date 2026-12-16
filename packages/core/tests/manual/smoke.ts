@@ -33,8 +33,8 @@ function readNonces(
 	return Promise.all(wallets.map((wallet) => readWalletNonce(reader, wallet)));
 }
 
-/** Run pnpm smoke with exported CHAINCANNON_* variables (Node 20.3+).
- * On Node 20.6+, the launcher also loads an existing .env using --env-file. */
+/** Run pnpm smoke with exported CHAINCANNON_* variables.
+ * The launcher also loads an existing .env using --env-file. */
 export async function smokeMain(
 	env: Readonly<Record<string, string | undefined>> = process.env,
 	write: (line: string) => void = (line) => console.log(line),

@@ -10,7 +10,7 @@
   <p>
     <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-blue.svg" />
     <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-5.x-blue.svg" />
-    <img alt="Node" src="https://img.shields.io/badge/node-20.3.0%2B-green.svg" />
+    <img alt="Node" src="https://img.shields.io/badge/node-22%2B-green.svg" />
   </p>
 </div>
 
@@ -46,7 +46,7 @@ Use ChainCannon when you need many independent transactions per second and batch
 pnpm add @chaincannon/core
 ```
 
-Requires Node.js 20.3.0 or later. The only runtime dependency is [viem](https://viem.sh).
+Requires Node.js 22 or later. The only runtime dependency is [viem](https://viem.sh).
 
 ## Quick start
 
