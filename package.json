@@ -21,13 +21,13 @@
     "clean": "pnpm -r run clean && rm -rf node_modules"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.6.2",
-    "@types/node": "^26.6.5",
+    "@biomejs/biome": "^2.6.11",
+    "@types/node": "^26.6.12",
     "@vitest/coverage-v8": "^4.1.11",
     "tsup": "^8.5.1",
-    "tsx": "^4.23.15",
+    "tsx": "^4.23.16",
     "typescript": "^5.9.3",
-    "vite": "^8.3.5",
+    "vite": "^8.4.2",
     "vitest": "^4.1.11"
   },
   "pnpm": {
