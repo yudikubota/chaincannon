@@ -1,0 +1,10 @@
+# Global owner — all PRs require review
+* @yudikubota
+
+# Public API changes require extra attention
+/packages/core/src/index.ts @yudikubota
+/packages/core/src/interfaces/ @yudikubota
+/docs/design/reliability.md @yudikubota
+
+# CI/CD and security changes require review
+/.github/ @yudikubota

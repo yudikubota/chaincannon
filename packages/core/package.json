@@ -1,0 +1,90 @@
+{
+  "name": "@chaincannon/core",
+  "version": "0.1.0",
+  "description": "Reliable high-volume EVM transaction sending with a nonce ledger, RPC failover, fee bumping, and confirmation tracking",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./plugins": {
+      "import": {
+        "types": "./dist/plugins/index.d.ts",
+        "default": "./dist/plugins/index.js"
+      },
+      "require": {
+        "types": "./dist/plugins/index.d.cts",
+        "default": "./dist/plugins/index.cjs"
+      }
+    },
+    "./advanced": {
+      "import": {
+        "types": "./dist/advanced.d.ts",
+        "default": "./dist/advanced.js"
+      },
+      "require": {
+        "types": "./dist/advanced.d.cts",
+        "default": "./dist/advanced.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts --no-file-parallelism tests/e2e",
+    "lint": "biome check src/ tests/",
+    "lint:fix": "biome check --write src/ tests/",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tests/tsconfig.json && tsc --noEmit -p tests/e2e/tsconfig.json",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "smoke": "node tests/manual/smoke-launcher.mjs",
+    "soak": "pnpm build && node --expose-gc --import tsx tests/manual/soak.ts"
+  },
+  "keywords": [
+    "blockchain",
+    "evm",
+    "ethereum",
+    "transactions",
+    "high-volume",
+    "nonce-ledger",
+    "rpc-failover",
+    "fee-bumping",
+    "confirmation-tracking",
+    "typescript",
+    "viem"
+  ],
+  "dependencies": {
+    "viem": "^2.58.13"
+  },
+  "license": "MIT",
+  "author": "Yudi Kubota",
+  "homepage": "https://github.com/yudikubota/chaincannon#readme",
+  "bugs": { "url": "https://github.com/yudikubota/chaincannon/issues" },
+  "publishConfig": { "access": "public" },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yudikubota/chaincannon.git",
+    "directory": "packages/core"
+  }
+}

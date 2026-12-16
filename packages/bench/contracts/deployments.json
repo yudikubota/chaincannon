@@ -1,0 +1,14 @@
+{
+  "84532": {
+    "network": "base-sepolia",
+    "SimpleMintToken": "0x62974fb739eCA6E528a0c359130f7c219fAB04a5"
+  },
+  "421614": {
+    "network": "arbitrum-sepolia",
+    "SimpleMintToken": "0xCD19842A7C60Ec398b39B3552668eD88f391Ef53"
+  },
+  "11155420": {
+    "network": "optimism-sepolia",
+    "SimpleMintToken": "0xa0fe02F92449364b570fA505f24d7e5a6661Da24"
+  }
+}

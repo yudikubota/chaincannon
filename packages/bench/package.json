@@ -1,0 +1,70 @@
+{
+  "name": "@chaincannon/bench",
+  "version": "0.1.0",
+  "private": true,
+  "description": "EVM blockchain stress-testing toolkit — pipelined sends, multi-phase ramps, HDR latency histograms, theoretical throughput analysis, and reporting — built on @chaincannon/core",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    },
+    "./plugins": {
+      "import": {
+        "types": "./dist/plugins/index.d.ts",
+        "default": "./dist/plugins/index.js"
+      },
+      "require": {
+        "types": "./dist/plugins/index.d.cts",
+        "default": "./dist/plugins/index.cjs"
+      }
+    }
+  },
+  "files": ["dist", "LICENSE", "README.md"],
+  "engines": { "node": ">=20.3.0" },
+  "scripts": {
+    "build": "tsup",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:e2e": "vitest run --config vitest.e2e.config.ts --no-file-parallelism tests/e2e",
+    "lint": "biome check src/ tests/",
+    "lint:fix": "biome check --write src/ tests/",
+    "typecheck": "tsc --noEmit",
+    "typecheck:benchmarks": "tsc -p tsconfig.benchmarks.json",
+    "dimension": "tsx benchmarks/dimension/cli.ts",
+    "check": "pnpm lint && pnpm typecheck && pnpm test",
+    "clean": "rm -rf dist *.tsbuildinfo",
+    "forge:build": "cd contracts && forge build --skip test --skip script",
+    "forge:test": "cd contracts && forge test"
+  },
+  "keywords": [
+    "blockchain", "stress-test", "load-test", "evm", "ethereum",
+    "benchmark", "tps", "layer2", "base", "arbitrum", "optimism"
+  ],
+  "dependencies": {
+    "@chaincannon/core": "workspace:*",
+    "hdr-histogram-js": "^3.0.1",
+    "viem": "^2.58.13"
+  },
+  "devDependencies": {
+    "@openzeppelin/contracts": "^5.6.1",
+    "dotenv": "^17.3.1"
+  },
+  "license": "MIT",
+  "author": "Yudi Kubota",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yudikubota/chaincannon.git",
+    "directory": "packages/bench"
+  }
+}

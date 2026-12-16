@@ -1,0 +1,44 @@
+{
+  "name": "chaincannon-workspace",
+  "version": "0.0.0",
+  "private": true,
+  "description": "ChainCannon monorepo — core (@chaincannon/core) + bench (@chaincannon/bench)",
+  "type": "module",
+  "engines": {
+    "node": ">=20.3.0"
+  },
+  "packageManager": "pnpm@9.15.9",
+  "scripts": {
+    "build": "pnpm -r run build",
+    "test": "pnpm -r run test",
+    "lint": "biome check packages/",
+    "lint:fix": "biome check --write packages/",
+    "format": "biome format --write packages/",
+    "typecheck": "pnpm -r run typecheck",
+    "check": "pnpm lint && pnpm -C packages/core build && pnpm typecheck && pnpm test",
+    "check:docs": "pnpm -C packages/core build && tsc --noEmit -p docs/examples",
+    "check:pack": "node scripts/check-core-pack.mjs",
+    "clean": "pnpm -r run clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.2",
+    "@types/node": "^26.6.5",
+    "@vitest/coverage-v8": "^4.1.11",
+    "tsup": "^8.5.1",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vite": "^8.3.5",
+    "vitest": "^4.1.11"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["esbuild"],
+    "overrides": {
+      "nanoid": "3.3.20",
+      "picomatch": "4.0.7",
+      "postcss": "8.5.23",
+      "source-map-js": "1.2.2"
+    }
+  },
+  "license": "MIT",
+  "author": "Yudi Kubota"
+}

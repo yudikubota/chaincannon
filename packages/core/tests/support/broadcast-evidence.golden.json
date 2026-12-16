@@ -1,0 +1,594 @@
+{
+	"matching hash#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "accepted",
+		"via": "hash"
+	},
+	"matching hash#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "accepted",
+		"via": "hash"
+	},
+	"different hash#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "HashMismatch",
+			"message": "RPC returned a malformed or different transaction hash"
+		}
+	},
+	"different hash#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "HashMismatch",
+			"message": "RPC returned a malformed or different transaction hash"
+		}
+	},
+	"already known#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "accepted",
+		"via": "already-known"
+	},
+	"already known#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "accepted",
+		"via": "already-known"
+	},
+	"nonce too low#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "nonce-too-low",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"nonce too low#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "nonce-too-low",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"nonce too high#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "nonce-too-high",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"nonce too high#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "nonce-too-high",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"replacement underpriced#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "replacement-underpriced",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"replacement underpriced#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "replacement-underpriced",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"fee too low#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "replacement-underpriced",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"fee too low#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "replacement-underpriced",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"gas underpriced#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "gas-underpriced",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"gas underpriced#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "gas-underpriced",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"insufficient funds#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "insufficient-funds",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"insufficient funds#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "insufficient-funds",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"intrinsic gas#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "intrinsic-gas",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"intrinsic gas#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "intrinsic-gas",
+			"rpcCode": -32000,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32000"
+			}
+		}
+	},
+	"unsupported method#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "unsupported-method",
+			"rpcCode": -32601,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32601"
+			}
+		}
+	},
+	"unsupported method#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "unsupported-method",
+			"rpcCode": -32601,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32601"
+			}
+		}
+	},
+	"internal error#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-32603"
+		}
+	},
+	"internal error#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-32603"
+		}
+	},
+	"revert in -32603#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "invalid-transaction",
+			"rpcCode": -32603,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32603"
+			}
+		}
+	},
+	"revert in -32603#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "rejected",
+		"rejection": {
+			"code": "invalid-transaction",
+			"rpcCode": -32603,
+			"cause": {
+				"name": "RpcResponseError",
+				"message": "RPC returned an error",
+				"code": "-32603"
+			}
+		}
+	},
+	"nonce too low on HTTP 500#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-32000"
+		}
+	},
+	"nonce too low on HTTP 500#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-32000"
+		}
+	},
+	"rate limit message#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcRateLimitError",
+			"message": "RPC rate limited"
+		}
+	},
+	"rate limit message#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcRateLimitError",
+			"message": "RPC rate limited"
+		}
+	},
+	"HTTP 429#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcRateLimitError",
+			"message": "RPC rate limited"
+		}
+	},
+	"HTTP 429#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcRateLimitError",
+			"message": "RPC rate limited"
+		}
+	},
+	"HTTP 503#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcRateLimitError",
+			"message": "RPC rate limited"
+		}
+	},
+	"HTTP 503#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcRateLimitError",
+			"message": "RPC rate limited"
+		}
+	},
+	"HTML 502#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcHttpStatusError",
+			"message": "RPC returned an error",
+			"code": "502"
+		}
+	},
+	"HTML 502#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcHttpStatusError",
+			"message": "RPC returned an error",
+			"code": "502"
+		}
+	},
+	"malformed body#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-1"
+		}
+	},
+	"malformed body#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-1"
+		}
+	},
+	"wrong envelope#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-1"
+		}
+	},
+	"wrong envelope#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "RpcResponseError",
+			"message": "RPC returned an error",
+			"code": "-1"
+		}
+	},
+	"connection reset#0": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "TypeError",
+			"message": "RPC request failed"
+		}
+	},
+	"connection reset#1": {
+		"hash": "0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+		"invocationId": "only:1",
+		"invokedAtMs": 0,
+		"endpointId": "only",
+		"endpointLabel": "https://only.example",
+		"kind": "unknown",
+		"cause": {
+			"name": "TypeError",
+			"message": "RPC request failed"
+		}
+	}
+}

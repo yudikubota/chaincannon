@@ -1,0 +1,8 @@
+{
+  "name": "@chaincannon/docs-examples",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@chaincannon/core": "workspace:*"
+  }
+}
