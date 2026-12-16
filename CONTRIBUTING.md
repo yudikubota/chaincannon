@@ -55,10 +55,11 @@ pnpm -C packages/bench test:e2e
 
 Pushing a tag runs the release workflow. It validates the build, lint, types, unit tests, compiled examples and package contents, then creates a GitHub release with the matching `CHANGELOG.md` section as its notes. The workflow does not run the Anvil e2e suites; the regular CI workflow runs the core e2e suite.
 
-The workflow publishes to npm only when the repository variable `NPM_PUBLISH` is `true`. Version 0.1.0 is published by hand from a maintainer's npm session with two-factor authentication. Before turning on automated publishing, set up:
+After validation, the workflow waits for a maintainer to approve the GitHub `npm` environment, then publishes the validated package to npm with provenance through npm trusted publishing. No npm token is stored in the repository. The repository is set up for this as follows:
 
-- a GitHub `npm` environment with a required human reviewer, limited to release tags;
-- a tag ruleset for `v*` tags that limits who can create or update them;
-- an npm Trusted Publisher for owner `yudikubota`, repository `chaincannon`, workflow `release.yml` and environment `npm`.
+- the `npm` environment requires a maintainer's approval and accepts only release tags;
+- a tag ruleset lets only admins create, move or delete `v*` tags;
+- npm trusts `release.yml` in `yudikubota/chaincannon` with the `npm` environment;
+- the repository variable `NPM_PUBLISH` is `true`. Set it to anything else to stop publishing from tags.
 
-With those in place, a maintainer approves each release, and the workflow publishes the validated package with provenance. No npm token is stored in the repository.
+Versions 0.1.0 and 0.2.0 were published by hand.
