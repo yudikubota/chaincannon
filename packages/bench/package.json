@@ -54,7 +54,7 @@
   "dependencies": {
     "@chaincannon/core": "workspace:*",
     "hdr-histogram-js": "^3.0.1",
-    "viem": "^2.58.13"
+    "viem": "^2.58.14"
   },
   "devDependencies": {
     "@openzeppelin/contracts": "^5.6.1",
