@@ -75,7 +75,7 @@
     "viem"
   ],
   "dependencies": {
-    "viem": "^2.58.13"
+    "viem": "^2.58.14"
   },
   "license": "MIT",
   "author": "Yudi Kubota",
